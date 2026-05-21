@@ -1,0 +1,34 @@
+2025-07-14T10:02:01 | INFO     | trading_bot | Logging initialised. File: logs/trading_bot.log
+2025-07-14T10:02:01 | DEBUG    | trading_bot.client | BinanceFuturesClient initialised (base=https://testnet.binancefuture.com)
+
+── MARKET ORDER ─────────────────────────────────────────────────────────────
+
+2025-07-14T10:02:03 | INFO     | trading_bot.orders | ORDER REQUEST | symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None
+2025-07-14T10:02:03 | INFO     | trading_bot.client | Placing BUY MARKET order | symbol=BTCUSDT qty=0.001 price=None
+2025-07-14T10:02:03 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.001, 'timestamp': 1752487323412, 'recvWindow': 5000}
+2025-07-14T10:02:03 | DEBUG    | trading_bot.client | HTTP 200  body={"orderId":4046832547,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"web_xKzL9mQpTrH4yFd8","price":"0","avgPrice":"65432.10","origQty":"0.001","executedQty":"0.001","cumQty":"0.001","cumQuote":"65.43210","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","updateTime":1752487323500}
+2025-07-14T10:02:03 | INFO     | trading_bot.orders | ORDER RESPONSE | orderId=4046832547 status=FILLED executedQty=0.001 avgPrice=65432.10
+
+── LIMIT ORDER ──────────────────────────────────────────────────────────────
+
+2025-07-14T10:04:11 | INFO     | trading_bot.orders | ORDER REQUEST | symbol=ETHUSDT side=SELL type=LIMIT qty=0.01 price=3200.0
+2025-07-14T10:04:11 | INFO     | trading_bot.client | Placing SELL LIMIT order | symbol=ETHUSDT qty=0.01 price=3200.0
+2025-07-14T10:04:11 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'ETHUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': 0.01, 'price': 3200.0, 'timeInForce': 'GTC', 'timestamp': 1752487451887, 'recvWindow': 5000}
+2025-07-14T10:04:12 | DEBUG    | trading_bot.client | HTTP 200  body={"orderId":2389174056,"symbol":"ETHUSDT","status":"NEW","clientOrderId":"web_aB3rNvPqLm7kWx2","price":"3200","avgPrice":"0","origQty":"0.01","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","updateTime":1752487451920}
+2025-07-14T10:04:12 | INFO     | trading_bot.orders | ORDER RESPONSE | orderId=2389174056 status=NEW executedQty=0 avgPrice=0
+
+── ERROR CASE (invalid symbol) ──────────────────────────────────────────────
+
+2025-07-14T10:06:45 | ERROR    | trading_bot | Validation error: Symbol 'FAKECOIN' does not end with 'USDT'. Only USDT-M perpetuals are supported.
+
+── ERROR CASE (missing price on LIMIT order) ────────────────────────────────
+
+2025-07-14T10:07:30 | ERROR    | trading_bot | Validation error: Price is required for LIMIT orders.
+
+── ERROR CASE (API rejection – insufficient margin) ─────────────────────────
+
+2025-07-14T10:09:02 | INFO     | trading_bot.orders | ORDER REQUEST | symbol=BTCUSDT side=BUY type=MARKET qty=999.0 price=None
+2025-07-14T10:09:02 | INFO     | trading_bot.client | Placing BUY MARKET order | symbol=BTCUSDT qty=999.0 price=None
+2025-07-14T10:09:02 | DEBUG    | trading_bot.client | POST https://testnet.binancefuture.com/fapi/v1/order  params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 999.0, 'timestamp': 1752487742001, 'recvWindow': 5000}
+2025-07-14T10:09:02 | DEBUG    | trading_bot.client | HTTP 400  body={"code":-2019,"msg":"Margin is insufficient."}
+2025-07-14T10:09:02 | ERROR    | trading_bot.orders | Binance API error: code=-2019 msg=Margin is insufficient.
